@@ -1,0 +1,68 @@
+/* ---------- Colours and base ---------- */
+:root{--bg:#F7F8F6;--card:#fff;--ink:#2F3B4A;--mut:#6B7785;--line:#DDE2E8;--pri:#3E5C76;--sage:#8FAF9A;--in:#FFF8E3;--err:#A63A2B;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#141C24;--card:#1C2630;--ink:#E4EAF0;--mut:#9AA7B4;--line:#2C3948;--pri:#9DBBD6;--in:#2A2A20;--err:#F2A79B;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Arial,sans-serif;overflow-wrap:break-word}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+.mark{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--sage);text-decoration:none;border-bottom:2px solid var(--sage);padding-bottom:8px}
+h1{color:var(--pri);font-size:28px;margin:18px 0 6px}
+h2{font-size:20px;color:var(--pri);margin:0 0 10px}
+small{color:var(--mut)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+
+/* ---------- Shared parts ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+button,.btn{display:block;width:100%;min-height:44px;padding:8px 12px;font:inherit;font-weight:700;text-align:center;text-decoration:none;color:var(--ink);background:transparent;border:1.5px solid var(--sage);border-radius:10px;cursor:pointer}
+.main{min-height:48px;background:var(--sage);color:#1d2a24}
+.ask{margin:0 0 10px;font-weight:600}
+/* 0-10 scale: one row, or two rows of large targets on phones */
+.scale{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}
+.scale label{position:relative;cursor:pointer}
+.scale input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.scale span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid var(--line);border-radius:10px;font-weight:600}
+.scale input:checked+span{background:var(--sage);border-color:var(--sage);color:#1d2a24;font-weight:700}
+.scale input:focus-visible+span{outline:3px solid var(--pri);outline-offset:2px}
+@media(hover:hover){.scale label:hover span{border-color:var(--sage)}}
+@media(max-width:519px){.scale{grid-template-columns:repeat(6,1fr);gap:6px}}
+.bar{height:10px;border-radius:5px;background:var(--line);margin:4px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sage)}
+.result{border:2px solid var(--sage)}
+footer{margin-top:24px}
+footer button{width:auto;font-size:13px;border-color:var(--line)}
+.warn{font-weight:700}
+
+/* ---------- Home ---------- */
+.ex p{margin:0 0 12px}
+.ex .bar{margin-bottom:14px}
+
+/* ---------- Plasa ta de siguranță ---------- */
+.field label{display:block;margin-bottom:8px;font-weight:600}
+.box{display:flex;align-items:center;background:var(--in);border:1.5px solid var(--line);border-radius:10px}
+.box:focus-within{outline:3px solid var(--pri);outline-offset:1px}
+.box input{flex:1;min-width:0;min-height:50px;padding:0 0 0 14px;border:0;outline:0;background:none;color:var(--ink);font:600 20px/1.2 system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.box input::placeholder{color:var(--mut);opacity:.75;font-weight:400}
+.box span{padding:0 14px;color:var(--mut)}
+.box:has([aria-invalid=true]){border-color:var(--err)}
+.err{margin:6px 0 0;color:var(--err);font-size:14px}
+.err:empty{display:none}
+
+/* ---------- Roata echilibrului ---------- */
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1}
+.tabs button[aria-pressed=true]{background:var(--sage);color:#1d2a24}
+svg{display:block;width:100%;max-width:360px;margin:14px auto}
+.wheel-list .card{padding:12px 14px;margin:10px 0}
+
+/* ---------- Personalitatea ta financiară ---------- */
+.ends{display:flex;justify-content:space-between;margin:-4px 0 8px;font-size:13px;color:var(--mut)}
+#res p{margin:0 0 10px;font-weight:600}
+#rst{width:auto;font-size:13px;font-weight:400;border-color:var(--line)}
+
+/* ---------- Modal ---------- */
+.modal{width:min(400px,calc(100vw - 32px));margin:auto;padding:20px;background:var(--card);color:var(--ink);border:2px solid var(--sage);border-radius:14px}
+.modal::backdrop{background:rgb(20 28 36/.6)}
+.modal p{margin:0 0 18px}
+.modal div{display:flex;flex-wrap:wrap;gap:8px}
+.modal button{flex:1 1 120px}
+.modal .yes{background:var(--sage);color:#1d2a24}
