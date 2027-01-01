@@ -18,12 +18,12 @@ button,.btn{display:block;width:100%;min-height:44px;padding:8px 12px;font:inher
 .ask{margin:0 0 10px;font-weight:600}
 /* 0-10 scale: one row, or two rows of large targets on phones */
 .scale{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}
-.scale label{position:relative;cursor:pointer}
-.scale input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.scale span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid var(--line);border-radius:10px;font-weight:600}
-.scale input:checked+span{background:var(--sage);border-color:var(--sage);color:#1d2a24;font-weight:700}
-.scale input:focus-visible+span{outline:3px solid var(--pri);outline-offset:2px}
-@media(hover:hover){.scale label:hover span{border-color:var(--sage)}}
+.scale label,.choice label{position:relative;cursor:pointer}
+.scale input,.choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.scale span,.choice span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid var(--line);border-radius:10px;font-weight:600}
+.scale input:checked+span,.choice input:checked+span{background:var(--sage);border-color:var(--sage);color:#1d2a24;font-weight:700}
+.scale input:focus-visible+span,.choice input:focus-visible+span{outline:3px solid var(--pri);outline-offset:2px}
+@media(hover:hover){.scale label:hover span,.choice label:hover span{border-color:var(--sage)}}
 @media(max-width:519px){.scale{grid-template-columns:repeat(6,1fr);gap:6px}}
 .bar{height:10px;border-radius:5px;background:var(--line);margin:4px 0 10px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--sage)}
@@ -53,6 +53,18 @@ footer button{width:auto;font-size:13px;border-color:var(--line)}
 .tabs button[aria-pressed=true]{background:var(--sage);color:#1d2a24}
 svg{display:block;width:100%;max-width:360px;margin:14px auto}
 .wheel-list .card{padding:12px 14px;margin:10px 0}
+
+/* ---------- Unde se duc banii? + Evaluarea stabilității ---------- */
+.diff{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--line)}
+.diff span{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+#sum p{margin:0 0 8px}
+.choice{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.domain h2{display:flex;justify-content:space-between;gap:12px;margin:0}
+.domain h2 span{flex:none}
+.domain .ask{margin:16px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.scores div{display:flex;justify-content:space-between;gap:12px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 0 10px;font-size:13px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:3px;vertical-align:-1px}
 
 /* ---------- Personalitatea ta financiară ---------- */
 .ends{display:flex;justify-content:space-between;margin:-4px 0 8px;font-size:13px;color:var(--mut)}

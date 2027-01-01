@@ -1,6 +1,6 @@
 (() => {
-  const { load, save, el, fmt, count, num } = App;
-  const luni = n => count(n, "lună", "luni"), MAX = 999999999.99;
+  const { load, save, el, fmt, count, num, amount, MAX } = App;
+  const luni = n => count(n, "lună", "luni");
   // key, label, unit, placeholder, error if missing (null = empty means 0)
   const F = [
     ["g", "1. Estimarea ta", "luni", "ex. 6", "Scrie câte luni estimezi."],
@@ -10,14 +10,6 @@
   ];
   const saved = load("luni") || {}, V = {};
 
-  // "4500,5" -> "4.500,5": dots are added automatically, comma starts the decimals
-  function tidy(text, whole, pasted) {
-    if (pasted) text = text.replace(/[^\d.,]/g, "").replace(/[.,](\d{1,2})$/, "|$1").replace(/[.,]/g, "").replace("|", ",");
-    const cut = text.indexOf(","), int = (cut < 0 ? text : text.slice(0, cut)).replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, whole ? 3 : 9);
-    const out = int.replace(/\B(?=(\d{3})+$)/g, ".");
-    return whole || cut < 0 || !int ? out : out + "," + text.slice(cut + 1).replace(/\D/g, "").slice(0, 2);
-  }
-  const parse = t => t ? parseFloat(t.replace(/\./g, "").replace(",", ".")) : null;
   const money = n => fmt(n, 2);
 
   function setError(k, msg) {
@@ -33,20 +25,13 @@
       <p class="err" id="e${k}"></p>`;
     el("fields").appendChild(d);
     const r = el(k), s = num(saved[k], 0, MAX);
-    if (s !== null) { V[k] = s; r.value = tidy(String(s).replace(".", ","), whole); }
-    r.addEventListener("input", e => {
-      // keep the caret after the same digit once the dots are re-added
-      let left = r.value.slice(0, r.selectionStart).replace(/[^\d,]/g, "").length;
-      r.value = tidy(r.value, whole, e.inputType === "insertFromPaste");
-      let pos = 0;
-      while (left > 0 && pos < r.value.length) if (r.value[pos++] !== ".") left--;
-      r.setSelectionRange(pos, pos);
-      const v = parse(r.value);
+    const put = amount(r, v => {
       if (v === null) delete V[k]; else V[k] = v;
       setError(k);
       el("out").hidden = true;
       save("luni", V);
-    });
+    }, whole);
+    if (s !== null) { V[k] = s; put(s); }
     // Enter moves to the next field; on the last one it shows the answer
     r.addEventListener("keydown", e => {
       if (e.key === "Enter" && i < 3) { e.preventDefault(); el(F[i + 1][0]).focus(); }
